@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset (Daily Sample)
 
-Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **687 verified WARN filings** covering **76,252 impacted workers** across **10 US states**.
+Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **950 verified WARN filings** covering **109,649 impacted workers** across **15 US states**.
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST API keys at **[https://warnpulse.cloud.run/#pricing](https://warnpulse.cloud.run/#pricing)** (starting at $29/mo).
@@ -9,15 +9,20 @@ Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud
 
 | State | Indexed Filings | Workers Impacted | Latest Filing | Full State Preview |
 | :--- | ---: | ---: | :---: | :--- |
+| **District of Columbia (DC)** | 7 | 628 | `2026-11-10` | [Live DC Dataset →](https://warnpulse.cloud.run/states/dc) |
 | **Indiana (IN)** | 80 | 10,563 | `2026-11-12` | [Live IN Dataset →](https://warnpulse.cloud.run/states/in) |
-| **Maryland (MD)** | 78 | 6,569 | `2026-12-03` | [Live MD Dataset →](https://warnpulse.cloud.run/states/md) |
+| **Maryland (MD)** | 79 | 6,594 | `2026-12-21` | [Live MD Dataset →](https://warnpulse.cloud.run/states/md) |
 | **North Carolina (NC)** | 73 | 7,866 | `2026-12-22` | [Live NC Dataset →](https://warnpulse.cloud.run/states/nc) |
 | **Nebraska (NE)** | 50 | 11,917 | `2026-12-04` | [Live NE Dataset →](https://warnpulse.cloud.run/states/ne) |
 | **New York (NY)** | 67 | 0 | `2025-03-31` | [Live NY Dataset →](https://warnpulse.cloud.run/states/ny) |
+| **Ohio (OH)** | 80 | 9,486 | `2026-12-21` | [Live OH Dataset →](https://warnpulse.cloud.run/states/oh) |
 | **Oregon (OR)** | 20 | 1,916 | `2026-12-08` | [Live OR Dataset →](https://warnpulse.cloud.run/states/or) |
+| **Pennsylvania (PA)** | 80 | 11,194 | `2026-12-17` | [Live PA Dataset →](https://warnpulse.cloud.run/states/pa) |
 | **South Dakota (SD)** | 80 | 9,246 | `2026-08-10` | [Live SD Dataset →](https://warnpulse.cloud.run/states/sd) |
 | **Texas (TX)** | 80 | 11,980 | `2026-12-08` | [Live TX Dataset →](https://warnpulse.cloud.run/states/tx) |
 | **Utah (UT)** | 80 | 10,615 | `2026-10-30` | [Live UT Dataset →](https://warnpulse.cloud.run/states/ut) |
+| **Virginia (VA)** | 80 | 9,537 | `2026-12-15` | [Live VA Dataset →](https://warnpulse.cloud.run/states/va) |
+| **Washington (WA)** | 15 | 2,527 | `2026-12-18` | [Live WA Dataset →](https://warnpulse.cloud.run/states/wa) |
 | **Wisconsin (WI)** | 79 | 5,580 | `2026-12-21` | [Live WI Dataset →](https://warnpulse.cloud.run/states/wi) |
 
 ## Free Evaluation Sample & REST API
