@@ -1,0 +1,121 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WarnPulse Multi-State WARN Act Layoff Filings API",
+    "version": "1.1.0",
+    "description": "Normalized daily US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across monitored state workforce agencies. Generate an API key or subscribe at https://warnpulse.cloud.run/#pricing."
+  },
+  "servers": [
+    {
+      "url": "https://warnpulse.cloud.run"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "WarnPulse API key (wp_live_...). Provision at https://warnpulse.cloud.run/#alerts."
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/filings": {
+      "get": {
+        "operationId": "listWarnFilings",
+        "summary": "Query normalized state WARN Act layoff filings as JSON",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Comma-separated 2-letter US state codes (e.g. TX,NC,IN,WI)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min_employees",
+            "in": "query",
+            "description": "Minimum number of affected workers",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Filter noticeDate >= YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized WARN filings response"
+          },
+          "401": {
+            "description": "Missing x-api-key header"
+          }
+        }
+      }
+    },
+    "/api/v1/filings.csv": {
+      "get": {
+        "operationId": "exportWarnFilingsCsv",
+        "summary": "Download filtered multi-state WARN filings as RFC-4180 CSV",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV file stream"
+          }
+        }
+      }
+    },
+    "/api/public/company-check": {
+      "get": {
+        "operationId": "checkCompanyWarnStatus",
+        "summary": "Check recent WARN layoff signals for an employer name or domain",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Employer name or company domain (e.g. aveloair.com or Lululemon)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching preview filings and total match count"
+          }
+        }
+      }
+    },
+    "/api/v1/sample.csv": {
+      "get": {
+        "operationId": "downloadFreeSampleCsv",
+        "summary": "Download free evaluation CSV sample (2 newest rows per state)",
+        "responses": {
+          "200": {
+            "description": "Evaluation CSV sample"
+          }
+        }
+      }
+    }
+  }
+}
