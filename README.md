@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset (Daily Sample)
 
-Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **1,189 verified WARN filings** covering **131,884 impacted workers** across **20 US states**.
+Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **1,235 verified WARN filings** covering **136,089 impacted workers** across **20 US states**.
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST API keys at **[https://warnpulse.cloud.run/#pricing](https://warnpulse.cloud.run/#pricing)** (starting at $29/mo).
@@ -10,12 +10,12 @@ Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud
 | State | Indexed Filings | Workers Impacted | Latest Filing | Full State Preview |
 | :--- | ---: | ---: | :---: | :--- |
 | **Alaska (AK)** | 66 | 9,609 | `2026-07-06` | [Live AK Dataset →](https://warnpulse.cloud.run/states/ak) |
-| **Alabama (AL)** | 0 | 0 | `—` | [Live AL Dataset →](https://warnpulse.cloud.run/states/al) |
 | **District of Columbia (DC)** | 7 | 628 | `2026-11-10` | [Live DC Dataset →](https://warnpulse.cloud.run/states/dc) |
 | **Hawaii (HI)** | 19 | 0 | `2026-12-08` | [Live HI Dataset →](https://warnpulse.cloud.run/states/hi) |
 | **Iowa (IA)** | 75 | 2,657 | `2026-12-03` | [Live IA Dataset →](https://warnpulse.cloud.run/states/ia) |
 | **Indiana (IN)** | 80 | 10,563 | `2026-11-12` | [Live IN Dataset →](https://warnpulse.cloud.run/states/in) |
 | **Maryland (MD)** | 79 | 6,594 | `2026-12-21` | [Live MD Dataset →](https://warnpulse.cloud.run/states/md) |
+| **Montana (MT)** | 46 | 4,205 | `225-11-17` | [Live MT Dataset →](https://warnpulse.cloud.run/states/mt) |
 | **North Carolina (NC)** | 73 | 7,866 | `2026-12-22` | [Live NC Dataset →](https://warnpulse.cloud.run/states/nc) |
 | **Nebraska (NE)** | 50 | 11,917 | `2026-12-04` | [Live NE Dataset →](https://warnpulse.cloud.run/states/ne) |
 | **New Jersey (NJ)** | 79 | 9,969 | `2026-12-01` | [Live NJ Dataset →](https://warnpulse.cloud.run/states/nj) |
