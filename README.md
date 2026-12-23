@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset (Daily Sample)
 
-Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **1,235 verified WARN filings** covering **136,089 impacted workers** across **20 US states**.
+Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud.run)** — tracking **1,359 verified WARN filings** covering **136,089 impacted workers** across **25 US states**.
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST API keys at **[https://warnpulse.cloud.run/#pricing](https://warnpulse.cloud.run/#pricing)** (starting at $29/mo).
@@ -10,11 +10,16 @@ Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud
 | State | Indexed Filings | Workers Impacted | Latest Filing | Full State Preview |
 | :--- | ---: | ---: | :---: | :--- |
 | **Alaska (AK)** | 66 | 9,609 | `2026-07-06` | [Live AK Dataset →](https://warnpulse.cloud.run/states/ak) |
+| **Arizona (AZ)** | 25 | 0 | `2026-12-18` | [Live AZ Dataset →](https://warnpulse.cloud.run/states/az) |
 | **District of Columbia (DC)** | 7 | 628 | `2026-11-10` | [Live DC Dataset →](https://warnpulse.cloud.run/states/dc) |
+| **Delaware (DE)** | 25 | 0 | `2026-11-12` | [Live DE Dataset →](https://warnpulse.cloud.run/states/de) |
 | **Hawaii (HI)** | 19 | 0 | `2026-12-08` | [Live HI Dataset →](https://warnpulse.cloud.run/states/hi) |
 | **Iowa (IA)** | 75 | 2,657 | `2026-12-03` | [Live IA Dataset →](https://warnpulse.cloud.run/states/ia) |
+| **Idaho (ID)** | 25 | 0 | `2026-12-21` | [Live ID Dataset →](https://warnpulse.cloud.run/states/id) |
 | **Indiana (IN)** | 80 | 10,563 | `2026-11-12` | [Live IN Dataset →](https://warnpulse.cloud.run/states/in) |
+| **Kansas (KS)** | 24 | 0 | `2026-12-01` | [Live KS Dataset →](https://warnpulse.cloud.run/states/ks) |
 | **Maryland (MD)** | 79 | 6,594 | `2026-12-21` | [Live MD Dataset →](https://warnpulse.cloud.run/states/md) |
+| **Maine (ME)** | 25 | 0 | `2026-09-09` | [Live ME Dataset →](https://warnpulse.cloud.run/states/me) |
 | **Montana (MT)** | 46 | 4,205 | `225-11-17` | [Live MT Dataset →](https://warnpulse.cloud.run/states/mt) |
 | **North Carolina (NC)** | 73 | 7,866 | `2026-12-22` | [Live NC Dataset →](https://warnpulse.cloud.run/states/nc) |
 | **Nebraska (NE)** | 50 | 11,917 | `2026-12-04` | [Live NE Dataset →](https://warnpulse.cloud.run/states/ne) |
@@ -30,10 +35,12 @@ Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud
 | **Washington (WA)** | 15 | 2,527 | `2026-12-18` | [Live WA Dataset →](https://warnpulse.cloud.run/states/wa) |
 | **Wisconsin (WI)** | 79 | 5,580 | `2026-12-21` | [Live WI Dataset →](https://warnpulse.cloud.run/states/wi) |
 
-## Free Evaluation Sample & REST API
+## Free Evaluation Sample, ChatGPT Action & REST API
 
 - **Daily Sample CSV (2 newest rows/state):** [`data/warnpulse-sample.csv`](./data/warnpulse-sample.csv) (or live at `https://warnpulse.cloud.run/api/v1/sample.csv`)
-- **OpenAPI 3.1 Specification:** [`openapi.json`](./openapi.json) (or live at `https://warnpulse.cloud.run/openapi.json`)
+- **ChatGPT Custom GPT Action Spec (No-Auth Preview):** [`chatgpt-openapi.json`](./chatgpt-openapi.json) (or import `https://warnpulse.cloud.run/chatgpt-openapi.json` directly in ChatGPT GPT Builder)
+- **Full REST API OpenAPI 3.1 Specification:** [`openapi.json`](./openapi.json) (or live at `https://warnpulse.cloud.run/openapi.json`)
+- **AI / Search Discovery Index:** `https://warnpulse.cloud.run/llms.txt`
 - **Sector Feeds:**
   - [Manufacturing & Industrial WARN Filings](https://warnpulse.cloud.run/industries/manufacturing)
   - [Healthcare & Clinical WARN Filings](https://warnpulse.cloud.run/industries/healthcare-social)
@@ -42,5 +49,5 @@ Updated automatically on **2026-12-23** by **[WarnPulse](https://warnpulse.cloud
 
 ```bash
 curl -s -H "x-api-key: wp_live_YOUR_KEY" \
-  "https://warnpulse.cloud.run/api/v1/filings?state=TX,NC,IN,WI&min_employees=50"
+  "https://warnpulse.cloud.run/api/v1/filings?state=TX,NC,IN,WI,AZ&min_employees=50"
 ```

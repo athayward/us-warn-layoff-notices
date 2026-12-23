@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "WarnPulse Multi-State WARN Act Layoff Filings API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Normalized daily US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across monitored state workforce agencies. Generate an API key or subscribe at https://warnpulse.cloud.run/#pricing."
   },
   "servers": [
@@ -34,7 +34,7 @@
           {
             "name": "state",
             "in": "query",
-            "description": "Comma-separated 2-letter US state codes (e.g. TX,NC,IN,WI)",
+            "description": "Comma-separated 2-letter US state codes (e.g. TX,NC,IN,WI,PA,OH,NJ)",
             "schema": {
               "type": "string"
             }
@@ -60,7 +60,55 @@
         ],
         "responses": {
           "200": {
-            "description": "Normalized WARN filings response"
+            "description": "Normalized WARN filings response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "plan": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stateCode": {
+                            "type": "string",
+                            "description": "2-letter US postal code"
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Employer legal or site name"
+                          },
+                          "city": {
+                            "type": "string",
+                            "description": "City or region"
+                          },
+                          "employeesAffected": {
+                            "type": "integer",
+                            "description": "Reported number of impacted workers"
+                          },
+                          "noticeDate": {
+                            "type": "string",
+                            "format": "date",
+                            "description": "ISO YYYY-MM-DD notice date"
+                          },
+                          "layoffType": {
+                            "type": "string",
+                            "description": "Closure or layoff classification"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Missing x-api-key header"
@@ -87,13 +135,13 @@
     "/api/public/company-check": {
       "get": {
         "operationId": "checkCompanyWarnStatus",
-        "summary": "Check recent WARN layoff signals for an employer name or domain",
+        "summary": "Check if an employer name or domain has filed state WARN layoff notices",
         "parameters": [
           {
             "name": "q",
             "in": "query",
             "required": true,
-            "description": "Employer name or company domain (e.g. aveloair.com or Lululemon)",
+            "description": "Employer name or company domain (e.g. boeing.com, Avelo Airlines, Wells Fargo)",
             "schema": {
               "type": "string"
             }
@@ -101,7 +149,158 @@
         ],
         "responses": {
           "200": {
-            "description": "Matching preview filings and total match count"
+            "description": "Matching WARN filings preview and upgrade link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string"
+                    },
+                    "totalMatches": {
+                      "type": "integer"
+                    },
+                    "lockedMatches": {
+                      "type": "integer"
+                    },
+                    "activeStatesCount": {
+                      "type": "integer"
+                    },
+                    "totalIndexedFilings": {
+                      "type": "integer"
+                    },
+                    "matches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stateCode": {
+                            "type": "string",
+                            "description": "2-letter US postal code"
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Employer legal or site name"
+                          },
+                          "city": {
+                            "type": "string",
+                            "description": "City or region"
+                          },
+                          "employeesAffected": {
+                            "type": "integer",
+                            "description": "Reported number of impacted workers"
+                          },
+                          "noticeDate": {
+                            "type": "string",
+                            "format": "date",
+                            "description": "ISO YYYY-MM-DD notice date"
+                          },
+                          "layoffType": {
+                            "type": "string",
+                            "description": "Closure or layoff classification"
+                          }
+                        }
+                      }
+                    },
+                    "upgradeUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/recent-filings": {
+      "get": {
+        "operationId": "getRecentStateOrSectorFilings",
+        "summary": "Get the 5 newest verified WARN layoff filings filtered by 2-letter US state code or minimum headcount",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "Optional 2-letter US state code (e.g. TX, PA, NJ, WA, VA, OH, WI, NC, AZ)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min_employees",
+            "in": "query",
+            "required": false,
+            "description": "Optional minimum number of affected workers (e.g. 50 or 100)",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Top 5 recent WARN filings matching filter and total count in full paid archive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "stateFilter": {
+                      "type": "string"
+                    },
+                    "totalMatchingFilings": {
+                      "type": "integer"
+                    },
+                    "lockedFilingsCount": {
+                      "type": "integer"
+                    },
+                    "activeStatesCount": {
+                      "type": "integer"
+                    },
+                    "previewFilings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stateCode": {
+                            "type": "string",
+                            "description": "2-letter US postal code"
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Employer legal or site name"
+                          },
+                          "city": {
+                            "type": "string",
+                            "description": "City or region"
+                          },
+                          "employeesAffected": {
+                            "type": "integer",
+                            "description": "Reported number of impacted workers"
+                          },
+                          "noticeDate": {
+                            "type": "string",
+                            "format": "date",
+                            "description": "ISO YYYY-MM-DD notice date"
+                          },
+                          "layoffType": {
+                            "type": "string",
+                            "description": "Closure or layoff classification"
+                          }
+                        }
+                      }
+                    },
+                    "sampleCsvUrl": {
+                      "type": "string"
+                    },
+                    "upgradeUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
