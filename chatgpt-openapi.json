@@ -3,7 +3,7 @@
   "info": {
     "title": "WarnPulse US WARN Act Layoff & Plant Closure Finder",
     "version": "1.3.0",
-    "description": "Public-domain US state WARN Act layoff and facility closure lookup across 35 official state government workforce portals. Free preview returns newest matching filings; full CSV exports, daily 07:00 ET digests, and webhooks are available at https://warnpulse.cloud.run/#pricing."
+    "description": "Public-domain US state WARN Act layoff and facility closure lookup across 51 official state government workforce portals. Free preview returns newest matching filings; full CSV exports, daily 07:00 ET digests, and webhooks are available at https://warnpulse.cloud.run/#pricing."
   },
   "servers": [
     {
