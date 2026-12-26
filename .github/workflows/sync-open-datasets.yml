@@ -1,0 +1,125 @@
+name: Sync Daily Sample to Hugging Face & Kaggle Datasets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/warnpulse-sample.csv'
+      - 'HF_DATASET_CARD.md'
+      - 'dataset-metadata.json'
+      - '.github/workflows/sync-open-datasets.yml'
+  schedule:
+    - cron: '35 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-huggingface:
+    name: Sync to Hugging Face Datasets
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check HF_TOKEN configuration
+        id: check_hf
+        run: |
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Hugging Face Sync Skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add repository secret \`HF_TOKEN\` (write token from https://huggingface.co/settings/tokens) to enable automatic daily sync." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.check_hf.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publish daily dataset snapshot to Hugging Face Hub
+        if: steps.check_hf.outputs.configured == 'true'
+        run: |
+          pip install --quiet huggingface_hub
+          python3 - <<'PY'
+          import datetime, os
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          user = api.whoami()["name"]
+          repo_id = os.environ.get("HF_DATASET_REPO") or f"{user}/us-warn-act-layoff-notices"
+          api.create_repo(repo_id=repo_id, repo_type="dataset", private=False, exist_ok=True)
+          today = datetime.date.today().isoformat()
+          api.upload_file(
+              path_or_fileobj="HF_DATASET_CARD.md",
+              path_in_repo="README.md",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message=f"Update 50-State + DC WARN Act dataset card ({today})",
+          )
+          api.upload_file(
+              path_or_fileobj="data/warnpulse-sample.csv",
+              path_in_repo="data/warnpulse-sample.csv",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message=f"Daily 50-State + DC WARN Act sample CSV ({today})",
+          )
+          print(f"Synced Hugging Face dataset: https://huggingface.co/datasets/{repo_id}")
+          PY
+
+  sync-kaggle:
+    name: Sync to Kaggle Datasets
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Kaggle credentials configuration
+        id: check_kaggle
+        run: |
+          if [ -z "${KAGGLE_USERNAME:-}" ] || [ -z "${KAGGLE_KEY:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Kaggle Sync Skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add repository secrets \`KAGGLE_USERNAME\` and \`KAGGLE_KEY\` (from https://www.kaggle.com/settings) to enable automatic daily Kaggle sync." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python
+        if: steps.check_kaggle.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publish or version daily dataset on Kaggle
+        if: steps.check_kaggle.outputs.configured == 'true'
+        run: |
+          pip install --quiet kaggle
+          python3 - <<'PY'
+          import json, os, shutil, subprocess, datetime
+
+          pkg = "/tmp/kaggle_pkg"
+          os.makedirs(pkg, exist_ok=True)
+          with open("dataset-metadata.json", "r", encoding="utf-8") as f:
+              meta = json.load(f)
+          slug = f"{os.environ['KAGGLE_USERNAME']}/us-warn-act-layoff-notices"
+          meta["id"] = slug
+          meta["resources"][0]["path"] = "warnpulse-sample.csv"
+          with open(os.path.join(pkg, "dataset-metadata.json"), "w", encoding="utf-8") as f:
+              json.dump(meta, f, indent=2)
+          shutil.copyfile("data/warnpulse-sample.csv", os.path.join(pkg, "warnpulse-sample.csv"))
+
+          today = datetime.date.today().isoformat()
+          status = subprocess.run(["kaggle", "datasets", "status", slug], capture_output=True, text=True)
+          if status.returncode != 0:
+              subprocess.run(["kaggle", "datasets", "create", "-p", pkg, "--public", "--dir-mode", "zip"], check=True)
+          else:
+              subprocess.run(["kaggle", "datasets", "version", "-p", pkg, "-m", f"Daily 51-jurisdiction US WARN Act sample ({today})", "--dir-mode", "zip"], check=True)
+          print(f"Synced Kaggle dataset: https://www.kaggle.com/datasets/{slug}")
+          PY
