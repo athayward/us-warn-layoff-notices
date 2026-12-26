@@ -1,0 +1,40 @@
+{
+  "name": "warnpulse-mcp",
+  "version": "1.4.0",
+  "description": "Official Model Context Protocol (MCP) server and JavaScript SDK for WarnPulse — live US WARN Act layoff and plant closure filings across all 50 states + DC.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "bin": {
+    "warnpulse-mcp": "./bin/warnpulse-mcp.js"
+  },
+  "files": [
+    "index.js",
+    "bin/warnpulse-mcp.js",
+    "README.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "warn-act",
+    "layoffs",
+    "plant-closures",
+    "commercial-real-estate",
+    "outplacement",
+    "recruiting",
+    "labor-market"
+  ],
+  "homepage": "https://warnpulsedata.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/athayward/us-warn-layoff-notices.git"
+  },
+  "license": "MIT"
+}

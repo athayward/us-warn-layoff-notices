@@ -42,6 +42,28 @@ Connect any Model Context Protocol client directly to our hosted Streamable HTTP
 - **Editorial Analysis & Q1 2027 Reports:** [WarnPulse Data Desk](https://warnpulsedata.wordpress.com)
 - **Free Live Embeddable HTML Tickers:** [https://warnpulsedata.com/widgets](https://warnpulsedata.com/widgets)
 
+### Local `stdio` Installation & Glama MCP Directory
+
+[![athayward/us-warn-layoff-notices MCP server](https://glama.ai/mcp/servers/athayward/us-warn-layoff-notices/badges/score.svg)](https://glama.ai/mcp/servers/athayward/us-warn-layoff-notices)
+
+You can also run the open-source `stdio` bridge locally via `npx` or Docker, or inspect it on the [WarnPulse Glama MCP Server listing](https://glama.ai/mcp/servers/athayward/us-warn-layoff-notices), where you can:
+- Browse the server's tool schemas and check its quality score
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+```json
+{
+  "mcpServers": {
+    "warnpulse": {
+      "command": "npx",
+      "args": ["-y", "github:athayward/us-warn-layoff-notices"],
+      "env": {
+        "WARNPULSE_API_KEY": "wp_live_optional_paid_key"
+      }
+    }
+  }
+}
+```
+
 ## Monitored State Coverage
 
 | State | Indexed Filings | Workers Impacted | Latest Filing | Full State Preview |
