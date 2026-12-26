@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "WarnPulse Multi-State WARN Act Layoff Filings API",
-    "version": "1.2.0",
-    "description": "Normalized daily US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across monitored state workforce agencies. Generate an API key or subscribe at https://warnpulse.cloud.run/#pricing."
+    "version": "1.4.0",
+    "description": "Normalized daily US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across monitored state workforce agencies. Generate an API key or subscribe at https://warnpulsedata.com/#pricing."
   },
   "servers": [
     {
-      "url": "https://warnpulse.cloud.run"
+      "url": "https://warnpulsedata.com"
     }
   ],
   "components": {
@@ -16,7 +16,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "WarnPulse API key (wp_live_...). Provision at https://warnpulse.cloud.run/#alerts."
+        "description": "WarnPulse API key (wp_live_...). Provision at https://warnpulsedata.com/#alerts."
       }
     }
   },

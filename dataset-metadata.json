@@ -1,0 +1,24 @@
+{
+  "title": "US 50-State + DC WARN Act Mass Layoff & Plant Closure Filings",
+  "subtitle": "Daily normalized Worker Adjustment and Retraining Notification (WARN) disclosures",
+  "id": "athayward/us-warn-act-layoff-notices",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "employment",
+    "layoffs",
+    "economics",
+    "real estate",
+    "business",
+    "united states"
+  ],
+  "resources": [
+    {
+      "path": "data/warnpulse-sample.csv",
+      "description": "Daily evaluation sample (2 newest verified WARN Act filings per US state + DC). Full 2,910+ filing archive, daily 07:00 ET alerts & REST/MCP API at https://warnpulsedata.com/#pricing"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.athayward/warnpulse",
+  "title": "WarnPulse — US 50-State + DC WARN Act Layoff & Plant Closure Intelligence",
+  "description": "Query live verified US WARN Act mass layoff and permanent plant closure filings across all 50 states + DC. Free zero-auth preview; optional x-api-key for full exports.",
+  "version": "1.4.0",
+  "websiteUrl": "https://warnpulsedata.com",
+  "repository": {
+    "url": "https://github.com/athayward/us-warn-layoff-notices",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://warnpulsedata.com/api/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Optional paid WarnPulse API key (wp_live_...) provisioned at https://warnpulsedata.com/#pricing. Omit for free 5-row zero-auth preview.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
