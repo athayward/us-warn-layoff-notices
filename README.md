@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset & Remote MCP Server
 
-Updated automatically on **2026-12-29** by **[WarnPulse](https://warnpulsedata.com)** — tracking **85,021 verified WARN filings** covering **9,182,544 impacted workers** across **all 51 US jurisdictions (50 States + DC)**.
+Updated automatically on **2026-12-29** by **[WarnPulse](https://warnpulsedata.com)** — tracking **120,505 verified WARN filings** covering **13,513,938 impacted workers** across **all 51 US jurisdictions (50 States + DC)** (`1988–present`).
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST/MCP API keys at **[https://warnpulsedata.com/#pricing](https://warnpulsedata.com/#pricing)** (starting at $29/mo).
@@ -51,56 +51,56 @@ You can also run the open-source `stdio` bridge locally via `npx` or Docker, or 
 | State | Indexed Filings | Workers Impacted | Latest Filing | Full State Preview |
 | :--- | ---: | ---: | :---: | :--- |
 | **Alaska (AK)** | 66 | 9,609 | `2026-07-06` | [Live AK Dataset →](https://warnpulsedata.com/states/ak) |
-| **Alabama (AL)** | 1,071 | 183,228 | `2026-12-08` | [Live AL Dataset →](https://warnpulsedata.com/states/al) |
-| **Arkansas (AR)** | 3 | 0 | `2019-06-04` | [Live AR Dataset →](https://warnpulsedata.com/states/ar) |
-| **Arizona (AZ)** | 986 | 112,902 | `2026-12-18` | [Live AZ Dataset →](https://warnpulsedata.com/states/az) |
-| **California (CA)** | 18,263 | 1,500,218 | `2026-12-16` | [Live CA Dataset →](https://warnpulsedata.com/states/ca) |
-| **Colorado (CO)** | 933 | 94,023 | `2026-12-08` | [Live CO Dataset →](https://warnpulsedata.com/states/co) |
-| **Connecticut (CT)** | 1,061 | 96,913 | `2026-12-07` | [Live CT Dataset →](https://warnpulsedata.com/states/ct) |
-| **District of Columbia (DC)** | 179 | 29,303 | `2026-11-10` | [Live DC Dataset →](https://warnpulsedata.com/states/dc) |
-| **Delaware (DE)** | 108 | 16,266 | `2026-11-12` | [Live DE Dataset →](https://warnpulsedata.com/states/de) |
-| **Florida (FL)** | 3,115 | 337,479 | `2026-12-21` | [Live FL Dataset →](https://warnpulsedata.com/states/fl) |
-| **Georgia (GA)** | 4,949 | 641,140 | `2026-12-16` | [Live GA Dataset →](https://warnpulsedata.com/states/ga) |
-| **Hawaii (HI)** | 518 | 716 | `2026-12-08` | [Live HI Dataset →](https://warnpulsedata.com/states/hi) |
-| **Iowa (IA)** | 1,025 | 61,187 | `2026-12-03` | [Live IA Dataset →](https://warnpulsedata.com/states/ia) |
-| **Idaho (ID)** | 245 | 24,719 | `2026-12-21` | [Live ID Dataset →](https://warnpulsedata.com/states/id) |
-| **Illinois (IL)** | 6,772 | 945,452 | `2026-12-16` | [Live IL Dataset →](https://warnpulsedata.com/states/il) |
-| **Indiana (IN)** | 1,117 | 167,967 | `2026-11-12` | [Live IN Dataset →](https://warnpulsedata.com/states/in) |
-| **Kansas (KS)** | 2,208 | 177,179 | `2026-12-01` | [Live KS Dataset →](https://warnpulsedata.com/states/ks) |
-| **Kentucky (KY)** | 1,607 | 262,784 | `2026-12-18` | [Live KY Dataset →](https://warnpulsedata.com/states/ky) |
-| **Louisiana (LA)** | 656 | 91,491 | `2026-11-10` | [Live LA Dataset →](https://warnpulsedata.com/states/la) |
-| **Massachusetts (MA)** | 428 | 38,711 | `2026-12-16` | [Live MA Dataset →](https://warnpulsedata.com/states/ma) |
-| **Maryland (MD)** | 1,462 | 123,108 | `2026-12-21` | [Live MD Dataset →](https://warnpulsedata.com/states/md) |
-| **Maine (ME)** | 588 | 13,674 | `2026-10-12` | [Live ME Dataset →](https://warnpulsedata.com/states/me) |
-| **Michigan (MI)** | 2,829 | 422,422 | `2026-12-16` | [Live MI Dataset →](https://warnpulsedata.com/states/mi) |
-| **Minnesota (MN)** | 448 | 57,519 | `2026-06-15` | [Live MN Dataset →](https://warnpulsedata.com/states/mn) |
-| **Missouri (MO)** | 585 | 85,250 | `2026-12-08` | [Live MO Dataset →](https://warnpulsedata.com/states/mo) |
-| **Mississippi (MS)** | 217 | 21,924 | `2026-07-21` | [Live MS Dataset →](https://warnpulsedata.com/states/ms) |
-| **Montana (MT)** | 46 | 4,205 | `2026-11-05` | [Live MT Dataset →](https://warnpulsedata.com/states/mt) |
-| **North Carolina (NC)** | 1,104 | 120,793 | `2026-12-22` | [Live NC Dataset →](https://warnpulsedata.com/states/nc) |
-| **North Dakota (ND)** | 57 | 6,191 | `2026-01-15` | [Live ND Dataset →](https://warnpulsedata.com/states/nd) |
-| **Nebraska (NE)** | 1,011 | 47,400 | `2026-12-04` | [Live NE Dataset →](https://warnpulsedata.com/states/ne) |
-| **New Hampshire (NH)** | 80 | 23,534 | `2026-12-08` | [Live NH Dataset →](https://warnpulsedata.com/states/nh) |
-| **New Jersey (NJ)** | 2,490 | 393,565 | `2026-12-01` | [Live NJ Dataset →](https://warnpulsedata.com/states/nj) |
-| **New Mexico (NM)** | 119 | 15,776 | `2026-10-30` | [Live NM Dataset →](https://warnpulsedata.com/states/nm) |
-| **Nevada (NV)** | 613 | 182,692 | `2026-06-29` | [Live NV Dataset →](https://warnpulsedata.com/states/nv) |
-| **New York (NY)** | 7,657 | 555,385 | `2026-12-03` | [Live NY Dataset →](https://warnpulsedata.com/states/ny) |
-| **Ohio (OH)** | 1,324 | 181,890 | `2026-12-21` | [Live OH Dataset →](https://warnpulsedata.com/states/oh) |
-| **Oklahoma (OK)** | 926 | 81,849 | `2026-12-01` | [Live OK Dataset →](https://warnpulsedata.com/states/ok) |
-| **Oregon (OR)** | 1,399 | 189,999 | `2026-12-08` | [Live OR Dataset →](https://warnpulsedata.com/states/or) |
-| **Pennsylvania (PA)** | 1,987 | 261,710 | `2026-12-20` | [Live PA Dataset →](https://warnpulsedata.com/states/pa) |
-| **Rhode Island (RI)** | 233 | 37,616 | `2026-10-29` | [Live RI Dataset →](https://warnpulsedata.com/states/ri) |
-| **South Carolina (SC)** | 682 | 89,556 | `2026-12-14` | [Live SC Dataset →](https://warnpulsedata.com/states/sc) |
-| **South Dakota (SD)** | 80 | 9,246 | `2026-08-10` | [Live SD Dataset →](https://warnpulsedata.com/states/sd) |
-| **Tennessee (TN)** | 1,191 | 142,333 | `2026-12-18` | [Live TN Dataset →](https://warnpulsedata.com/states/tn) |
-| **Texas (TX)** | 7,463 | 708,070 | `2026-12-11` | [Live TX Dataset →](https://warnpulsedata.com/states/tx) |
-| **Utah (UT)** | 283 | 36,878 | `2026-10-30` | [Live UT Dataset →](https://warnpulsedata.com/states/ut) |
-| **Virginia (VA)** | 1,749 | 204,067 | `2026-12-15` | [Live VA Dataset →](https://warnpulsedata.com/states/va) |
-| **Vermont (VT)** | 346 | 13,726 | `2026-10-20` | [Live VT Dataset →](https://warnpulsedata.com/states/vt) |
-| **Washington (WA)** | 1,562 | 254,276 | `2026-12-20` | [Live WA Dataset →](https://warnpulsedata.com/states/wa) |
-| **Wisconsin (WI)** | 1,015 | 101,914 | `2026-12-21` | [Live WI Dataset →](https://warnpulsedata.com/states/wi) |
-| **West Virginia (WV)** | 85 | 2,985 | `2026-12-15` | [Live WV Dataset →](https://warnpulsedata.com/states/wv) |
-| **Wyoming (WY)** | 80 | 1,704 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
+| **Alabama (AL)** | 1,103 | 191,193 | `2026-12-08` | [Live AL Dataset →](https://warnpulsedata.com/states/al) |
+| **Arkansas (AR)** | 29 | 4,368 | `2026-09-03` | [Live AR Dataset →](https://warnpulsedata.com/states/ar) |
+| **Arizona (AZ)** | 1,251 | 151,322 | `2026-12-18` | [Live AZ Dataset →](https://warnpulsedata.com/states/az) |
+| **California (CA)** | 29,407 | 2,486,639 | `2026-12-18` | [Live CA Dataset →](https://warnpulsedata.com/states/ca) |
+| **Colorado (CO)** | 987 | 102,356 | `2026-12-08` | [Live CO Dataset →](https://warnpulsedata.com/states/co) |
+| **Connecticut (CT)** | 2,014 | 177,840 | `2026-12-07` | [Live CT Dataset →](https://warnpulsedata.com/states/ct) |
+| **District of Columbia (DC)** | 345 | 43,316 | `2026-11-10` | [Live DC Dataset →](https://warnpulsedata.com/states/dc) |
+| **Delaware (DE)** | 109 | 16,614 | `2026-11-12` | [Live DE Dataset →](https://warnpulsedata.com/states/de) |
+| **Florida (FL)** | 6,026 | 701,443 | `2026-12-21` | [Live FL Dataset →](https://warnpulsedata.com/states/fl) |
+| **Georgia (GA)** | 5,855 | 779,351 | `2026-12-17` | [Live GA Dataset →](https://warnpulsedata.com/states/ga) |
+| **Hawaii (HI)** | 623 | 97,677 | `2026-12-08` | [Live HI Dataset →](https://warnpulsedata.com/states/hi) |
+| **Iowa (IA)** | 1,444 | 92,644 | `2026-12-03` | [Live IA Dataset →](https://warnpulsedata.com/states/ia) |
+| **Idaho (ID)** | 267 | 50,622 | `2026-12-21` | [Live ID Dataset →](https://warnpulsedata.com/states/id) |
+| **Illinois (IL)** | 8,842 | 1,359,948 | `2026-12-16` | [Live IL Dataset →](https://warnpulsedata.com/states/il) |
+| **Indiana (IN)** | 1,653 | 263,321 | `2026-11-12` | [Live IN Dataset →](https://warnpulsedata.com/states/in) |
+| **Kansas (KS)** | 2,230 | 185,428 | `2026-12-01` | [Live KS Dataset →](https://warnpulsedata.com/states/ks) |
+| **Kentucky (KY)** | 1,704 | 276,564 | `2026-12-18` | [Live KY Dataset →](https://warnpulsedata.com/states/ky) |
+| **Louisiana (LA)** | 705 | 100,909 | `2026-11-10` | [Live LA Dataset →](https://warnpulsedata.com/states/la) |
+| **Massachusetts (MA)** | 615 | 70,863 | `2026-12-16` | [Live MA Dataset →](https://warnpulsedata.com/states/ma) |
+| **Maryland (MD)** | 2,007 | 191,659 | `2026-12-21` | [Live MD Dataset →](https://warnpulsedata.com/states/md) |
+| **Maine (ME)** | 590 | 14,299 | `2026-10-12` | [Live ME Dataset →](https://warnpulsedata.com/states/me) |
+| **Michigan (MI)** | 2,906 | 432,724 | `2026-12-17` | [Live MI Dataset →](https://warnpulsedata.com/states/mi) |
+| **Minnesota (MN)** | 820 | 166,387 | `2026-11-16` | [Live MN Dataset →](https://warnpulsedata.com/states/mn) |
+| **Missouri (MO)** | 1,343 | 193,616 | `2026-12-08` | [Live MO Dataset →](https://warnpulsedata.com/states/mo) |
+| **Mississippi (MS)** | 531 | 71,739 | `2026-07-21` | [Live MS Dataset →](https://warnpulsedata.com/states/ms) |
+| **Montana (MT)** | 47 | 4,340 | `2026-11-05` | [Live MT Dataset →](https://warnpulsedata.com/states/mt) |
+| **North Carolina (NC)** | 1,465 | 161,494 | `2026-12-22` | [Live NC Dataset →](https://warnpulsedata.com/states/nc) |
+| **North Dakota (ND)** | 57 | 8,364 | `2026-01-15` | [Live ND Dataset →](https://warnpulsedata.com/states/nd) |
+| **Nebraska (NE)** | 1,019 | 49,146 | `2026-12-04` | [Live NE Dataset →](https://warnpulsedata.com/states/ne) |
+| **New Hampshire (NH)** | 109 | 26,371 | `2026-12-08` | [Live NH Dataset →](https://warnpulsedata.com/states/nh) |
+| **New Jersey (NJ)** | 2,521 | 403,252 | `2026-12-01` | [Live NJ Dataset →](https://warnpulsedata.com/states/nj) |
+| **New Mexico (NM)** | 120 | 15,851 | `2026-10-30` | [Live NM Dataset →](https://warnpulsedata.com/states/nm) |
+| **Nevada (NV)** | 739 | 192,653 | `2026-10-29` | [Live NV Dataset →](https://warnpulsedata.com/states/nv) |
+| **New York (NY)** | 10,352 | 869,120 | `2026-12-03` | [Live NY Dataset →](https://warnpulsedata.com/states/ny) |
+| **Ohio (OH)** | 3,691 | 544,233 | `2026-12-23` | [Live OH Dataset →](https://warnpulsedata.com/states/oh) |
+| **Oklahoma (OK)** | 915 | 81,731 | `2026-12-01` | [Live OK Dataset →](https://warnpulsedata.com/states/ok) |
+| **Oregon (OR)** | 1,808 | 241,561 | `2026-12-08` | [Live OR Dataset →](https://warnpulsedata.com/states/or) |
+| **Pennsylvania (PA)** | 4,569 | 572,790 | `2026-12-20` | [Live PA Dataset →](https://warnpulsedata.com/states/pa) |
+| **Rhode Island (RI)** | 235 | 38,766 | `2026-10-29` | [Live RI Dataset →](https://warnpulsedata.com/states/ri) |
+| **South Carolina (SC)** | 1,477 | 148,923 | `2026-12-14` | [Live SC Dataset →](https://warnpulsedata.com/states/sc) |
+| **South Dakota (SD)** | 140 | 17,478 | `2026-08-10` | [Live SD Dataset →](https://warnpulsedata.com/states/sd) |
+| **Tennessee (TN)** | 1,407 | 163,435 | `2026-12-18` | [Live TN Dataset →](https://warnpulsedata.com/states/tn) |
+| **Texas (TX)** | 7,812 | 757,552 | `2026-12-28` | [Live TX Dataset →](https://warnpulsedata.com/states/tx) |
+| **Utah (UT)** | 285 | 37,123 | `2026-10-30` | [Live UT Dataset →](https://warnpulsedata.com/states/ut) |
+| **Virginia (VA)** | 1,854 | 232,241 | `2026-12-15` | [Live VA Dataset →](https://warnpulsedata.com/states/va) |
+| **Vermont (VT)** | 346 | 13,786 | `2026-10-20` | [Live VT Dataset →](https://warnpulsedata.com/states/vt) |
+| **Washington (WA)** | 1,764 | 286,167 | `2026-12-20` | [Live WA Dataset →](https://warnpulsedata.com/states/wa) |
+| **Wisconsin (WI)** | 3,726 | 347,364 | `2026-12-21` | [Live WI Dataset →](https://warnpulsedata.com/states/wi) |
+| **West Virginia (WV)** | 477 | 64,584 | `2026-12-15` | [Live WV Dataset →](https://warnpulsedata.com/states/wv) |
+| **Wyoming (WY)** | 98 | 3,162 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
 
 ## Free Evaluation Sample, ChatGPT Action & REST API
 
@@ -121,5 +121,5 @@ curl -s -H "x-api-key: wp_live_YOUR_KEY" \
 
 ## Multi-Decade Historical Archive (1988–Present) & Open-Data Attribution
 
-- **Live 51-Jurisdiction Ingestion:** Direct daily / 6-hour agency scraping across all 50 US states and DC (including federal DOL MSHA and SEC Form 8-K Item 2.05 fusion for `NH` and `WY`).
-- **Historical Academic & Archival Backfills (1988–Present):** Deduplicated and stitched with [Stanford University Big Local News (`warn-github-flow` / `warn-transformer` / `bln-data-public`)](https://github.com/biglocalnews/warn-github-flow) (Apache License 2.0) and [WARN Feed (`APVentureEngine/warn-act-notices`)](https://github.com/APVentureEngine/warn-act-notices) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- **Live 51-Jurisdiction Ingestion:** Direct daily / 6-hour agency scraping across all 50 US states and DC (including federal U.S. Dept. of Labor MSHA, U.S. SEC Form 8-K Item 2.05, NH RSA 275-F / DOJ, and AR JobLink fusion for `AR`, `NH`, and `WY`).
+- **Historical Academic & Archival Backfills (1988–Present):** Deduplicated and stitched with [Stanford University Big Local News (`warn-github-flow` / `warn-transformer` / `bln-data-public`)](https://github.com/biglocalnews/warn-github-flow) (Apache License 2.0), [WARN Index (`warn-index/us-warn-layoffs`)](https://huggingface.co/datasets/warn-index/us-warn-layoffs) ([warnindex.com](https://warnindex.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [WARN Feed (`APVentureEngine/warn-act-notices`)](https://github.com/APVentureEngine/warn-act-notices) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and [Kadoa Open US Layoffs Tracker (`kadoa-org/layoffs-tracker`)](https://github.com/kadoa-org/layoffs-tracker) (MIT License).

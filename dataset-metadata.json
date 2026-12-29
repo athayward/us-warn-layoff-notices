@@ -18,7 +18,7 @@
   "resources": [
     {
       "path": "data/warnpulse-sample.csv",
-      "description": "Daily evaluation sample (2 newest verified WARN Act filings per US state + DC). Full 2,910+ filing archive, daily 07:00 ET alerts & REST/MCP API at https://warnpulsedata.com/#pricing"
+      "description": "Daily evaluation sample (2 newest verified WARN Act filings per US state + DC). Full 1988-present multi-decade 51-jurisdiction archive, daily 07:00 ET alerts & REST/MCP API at https://warnpulsedata.com/#pricing"
     }
   ]
 }
