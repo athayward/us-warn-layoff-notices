@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset & Remote MCP Server
 
-Updated automatically on **2026-12-26** by **[WarnPulse](https://warnpulsedata.com)** — tracking **2,910 verified WARN filings** covering **299,508 impacted workers** across **all 51 US jurisdictions (50 States + DC)**.
+Updated automatically on **2026-12-29** by **[WarnPulse](https://warnpulsedata.com)** — tracking **2,910 verified WARN filings** covering **299,508 impacted workers** across **all 51 US jurisdictions (50 States + DC)**.
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST/MCP API keys at **[https://warnpulsedata.com/#pricing](https://warnpulsedata.com/#pricing)** (starting at $29/mo).
