@@ -1,4 +1,4 @@
-name: Sync Daily Sample to Hugging Face & Kaggle Datasets
+name: Daily WarnPulse Open-Data, IndexNow, Hugging Face & Kaggle Sync
 
 on:
   push:
@@ -13,9 +13,91 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
+  refresh-warnpulse-snapshot:
+    name: Refresh Live 51-State Snapshot & Ping IndexNow
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch live WarnPulse sample CSV, update README date, and submit sitemaps to IndexNow & WebSub
+        run: |
+          node - <<'JS'
+          import fs from 'node:fs';
+
+          const baseUrl = 'https://warnpulsedata.com';
+          const indexNowKey = 'f4c9a8d27e614b309c5a2d18e7b64012';
+          const today = new Date().toISOString().slice(0, 10);
+
+          const [previewRes, csvRes, smRes] = await Promise.all([
+            fetch(`${baseUrl}/api/public/preview`),
+            fetch(`${baseUrl}/api/v1/sample.csv`),
+            fetch(`${baseUrl}/sitemap.xml`),
+          ]);
+          if (!previewRes.ok || !csvRes.ok || !smRes.ok) {
+            throw new Error(`Upstream HTTP error: preview=${previewRes.status}, csv=${csvRes.status}, sm=${smRes.status}`);
+          }
+          const preview = await previewRes.json();
+          const csvText = await csvRes.text();
+          fs.writeFileSync('data/warnpulse-sample.csv', csvText, 'utf8');
+
+          for (const file of ['README.md', 'HF_DATASET_CARD.md']) {
+            if (!fs.existsSync(file)) continue;
+            let txt = fs.readFileSync(file, 'utf8');
+            txt = txt.replace(/Updated automatically on \*\*\d{4}-\d{2}-\d{2}\*\*/, `Updated automatically on **${today}**`);
+            if (preview.totalIndexedFilings) {
+              txt = txt.replace(
+                /tracking \*\*[\d,]+ verified WARN filings\*\*/,
+                `tracking **${Number(preview.totalIndexedFilings).toLocaleString()} verified WARN filings**`
+              );
+            }
+            fs.writeFileSync(file, txt, 'utf8');
+          }
+
+          const smIndexXml = await smRes.text();
+          const childUrls = [...smIndexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+          const allUrls = [];
+          for (const u of childUrls) {
+            const r = await fetch(u);
+            if (!r.ok) continue;
+            const x = await r.text();
+            for (const m of x.matchAll(/<loc>([^<]+)<\/loc>/g)) allUrls.push(m[1].trim());
+          }
+          const urlList = [...new Set(allUrls)].slice(0, 9500);
+          const idxRes = await fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({
+              host: 'warnpulsedata.com',
+              key: indexNowKey,
+              keyLocation: `${baseUrl}/${indexNowKey}.txt`,
+              urlList,
+            }),
+          });
+          const hubRes = await fetch('https://pubsubhubbub.appspot.com/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ 'hub.mode': 'publish', 'hub.url': `${baseUrl}/feed.xml` }).toString(),
+          });
+          console.log(`IndexNow (${urlList.length} URLs): HTTP ${idxRes.status} | WebSub: HTTP ${hubRes.status}`);
+          JS
+
+      - name: Commit updated daily snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            TODAY=$(date -u +%Y-%m-%d)
+            git add data/warnpulse-sample.csv README.md HF_DATASET_CARD.md
+            git commit -m "chore(dataset): daily US WARN Act filings snapshot (${TODAY})"
+            git push origin HEAD:main
+          else
+            echo "Snapshot already up to date."
+          fi
+
   sync-huggingface:
     name: Sync to Hugging Face Datasets
     runs-on: ubuntu-latest
