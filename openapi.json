@@ -24,7 +24,7 @@
     "/api/v1/filings": {
       "get": {
         "operationId": "listWarnFilings",
-        "summary": "Query normalized state WARN Act layoff filings (1988–present) as JSON (Starter: latest 2,500 rows; Pro: latest 5,000 rows; $149 Historical Archive: uncapped 120,500+ rows)",
+        "summary": "Query normalized state WARN Act layoff filings (1988–present) as JSON",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51,7 +51,7 @@
           {
             "name": "since",
             "in": "query",
-            "description": "Filter noticeDate >= YYYY-MM-DD (supports historical dates back to 1988-11-28 on Historical Archive tier)",
+            "description": "Filter noticeDate >= YYYY-MM-DD (full 1988-11-28 to present range unlocked on Historical Archive tier)",
             "schema": {
               "type": "string",
               "format": "date"
@@ -78,7 +78,7 @@
           {
             "name": "limit",
             "in": "query",
-            "description": "Maximum rows per page (Starter max 2,500; Pro max 5,000; Historical Archive up to 25,000/page across all 120,500+ rows)",
+            "description": "Maximum rows per page (up to 25,000/page on Historical Archive tier)",
             "schema": {
               "type": "integer",
               "minimum": 1,
