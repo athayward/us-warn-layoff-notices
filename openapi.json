@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "WarnPulse Multi-State WARN Act Layoff Filings API",
-    "version": "1.4.0",
-    "description": "Normalized daily US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across monitored state workforce agencies. Generate an API key or subscribe at https://warnpulsedata.com/#pricing."
+    "title": "WarnPulse Multi-State WARN Act Layoff Filings API (1988–Present)",
+    "version": "1.5.0",
+    "description": "Normalized daily and historical (1988–present) US state Worker Adjustment and Retraining Notification (WARN) layoff and plant closure filings across all 51 US jurisdictions (50 States + DC). Generate an API key or subscribe at https://warnpulsedata.com/#pricing."
   },
   "servers": [
     {
@@ -24,7 +24,7 @@
     "/api/v1/filings": {
       "get": {
         "operationId": "listWarnFilings",
-        "summary": "Query normalized state WARN Act layoff filings as JSON",
+        "summary": "Query normalized state WARN Act layoff filings (1988–present) as JSON",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51,10 +51,47 @@
           {
             "name": "since",
             "in": "query",
-            "description": "Filter noticeDate >= YYYY-MM-DD",
+            "description": "Filter noticeDate >= YYYY-MM-DD (supports historical dates back to 1988-11-28)",
             "schema": {
               "type": "string",
               "format": "date"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Filter noticeDate <= YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "description": "Filter exact 4-digit filing year (e.g. 1991, 2008, 2020, 2026)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1988
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum rows per page (default 10000, max 25000)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25000
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Zero-based pagination offset into matched filings",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
             }
           }
         ],
