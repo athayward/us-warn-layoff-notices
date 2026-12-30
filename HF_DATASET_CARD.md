@@ -18,7 +18,7 @@ size_categories:
 
 # US Multi-State WARN Act Layoff & Plant Closure Dataset & Remote MCP Server
 
-Updated automatically on **2026-12-30** by **[WarnPulse](https://warnpulsedata.com)** — tracking **147,026 verified WARN filings** covering **13,909,676 impacted workers** across **all 51 US jurisdictions (50 States + DC)** (`1988–present`).
+Updated automatically on **2026-12-30** by **[WarnPulse](https://warnpulsedata.com)** — tracking **147,026 verified WARN filings** covering **13,909,593 impacted workers** across **all 51 US jurisdictions (50 States + DC)** (`1988–present`).
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST/MCP API keys at **[https://warnpulsedata.com/#pricing](https://warnpulsedata.com/#pricing)** (starting at $29/mo).
@@ -118,7 +118,7 @@ You can also run the open-source `stdio` bridge locally via `npx` or Docker, or 
 | **Washington (WA)** | 2,257 | 292,070 | `2026-12-20` | [Live WA Dataset →](https://warnpulsedata.com/states/wa) |
 | **Wisconsin (WI)** | 4,388 | 347,588 | `2026-12-21` | [Live WI Dataset →](https://warnpulsedata.com/states/wi) |
 | **West Virginia (WV)** | 772 | 77,881 | `2026-12-15` | [Live WV Dataset →](https://warnpulsedata.com/states/wv) |
-| **Wyoming (WY)** | 125 | 4,946 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
+| **Wyoming (WY)** | 125 | 4,863 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
 
 ## Free Evaluation Sample, ChatGPT Action & REST API
 
