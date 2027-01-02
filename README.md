@@ -1,6 +1,6 @@
 # US Multi-State WARN Act Layoff & Plant Closure Dataset & Remote MCP Server
 
-Updated automatically on **2027-01-01** by **[WarnPulse](https://warnpulsedata.com)** — tracking **147,021 verified WARN filings** covering **13,909,287 impacted workers** across **all 51 US jurisdictions (50 States + DC)** (`1988–present`).
+Updated automatically on **2027-01-02** by **[WarnPulse](https://warnpulsedata.com)** — tracking **147,026 verified WARN filings** covering **13,909,575 impacted workers** across **all 51 US jurisdictions (50 States + DC)** (`1988–present`).
 
 > **Need the full multi-state CSV archive, 07:00 ET filtered email digests, or instant Slack / Clay / CRM JSON webhooks?**
 > Unlock full dataset access & live REST/MCP API keys at **[https://warnpulsedata.com/#pricing](https://warnpulsedata.com/#pricing)** (starting at $29/mo).
@@ -54,16 +54,16 @@ You can also run the open-source `stdio` bridge locally via `npx` or Docker, or 
 | **Alabama (AL)** | 1,565 | 194,369 | `2026-12-08` | [Live AL Dataset →](https://warnpulsedata.com/states/al) |
 | **Arkansas (AR)** | 443 | 16,311 | `2026-09-03` | [Live AR Dataset →](https://warnpulsedata.com/states/ar) |
 | **Arizona (AZ)** | 1,555 | 153,659 | `2026-12-18` | [Live AZ Dataset →](https://warnpulsedata.com/states/az) |
-| **California (CA)** | 31,142 | 2,499,434 | `2026-12-18` | [Live CA Dataset →](https://warnpulsedata.com/states/ca) |
-| **Colorado (CO)** | 1,339 | 104,650 | `2026-12-08` | [Live CO Dataset →](https://warnpulsedata.com/states/co) |
+| **California (CA)** | 31,147 | 2,500,341 | `2026-12-22` | [Live CA Dataset →](https://warnpulsedata.com/states/ca) |
+| **Colorado (CO)** | 1,340 | 104,664 | `2026-12-30` | [Live CO Dataset →](https://warnpulsedata.com/states/co) |
 | **Connecticut (CT)** | 2,411 | 178,071 | `2026-12-07` | [Live CT Dataset →](https://warnpulsedata.com/states/ct) |
 | **District of Columbia (DC)** | 346 | 43,316 | `2026-11-10` | [Live DC Dataset →](https://warnpulsedata.com/states/dc) |
 | **Delaware (DE)** | 127 | 16,614 | `2026-11-12` | [Live DE Dataset →](https://warnpulsedata.com/states/de) |
 | **Florida (FL)** | 6,384 | 703,197 | `2026-12-21` | [Live FL Dataset →](https://warnpulsedata.com/states/fl) |
-| **Georgia (GA)** | 6,420 | 787,875 | `2026-12-17` | [Live GA Dataset →](https://warnpulsedata.com/states/ga) |
+| **Georgia (GA)** | 6,421 | 787,928 | `2026-12-29` | [Live GA Dataset →](https://warnpulsedata.com/states/ga) |
 | **Hawaii (HI)** | 643 | 99,871 | `2026-12-08` | [Live HI Dataset →](https://warnpulsedata.com/states/hi) |
-| **Iowa (IA)** | 1,697 | 93,938 | `2026-12-03` | [Live IA Dataset →](https://warnpulsedata.com/states/ia) |
-| **Idaho (ID)** | 406 | 51,246 | `2026-12-21` | [Live ID Dataset →](https://warnpulsedata.com/states/id) |
+| **Iowa (IA)** | 1,696 | 93,926 | `2026-12-03` | [Live IA Dataset →](https://warnpulsedata.com/states/ia) |
+| **Idaho (ID)** | 406 | 51,246 | `2026-12-29` | [Live ID Dataset →](https://warnpulsedata.com/states/id) |
 | **Illinois (IL)** | 9,845 | 1,464,123 | `2026-12-16` | [Live IL Dataset →](https://warnpulsedata.com/states/il) |
 | **Indiana (IN)** | 2,258 | 265,472 | `2026-11-12` | [Live IN Dataset →](https://warnpulsedata.com/states/in) |
 | **Kansas (KS)** | 2,430 | 185,619 | `2026-12-01` | [Live KS Dataset →](https://warnpulsedata.com/states/ks) |
@@ -80,27 +80,27 @@ You can also run the open-source `stdio` bridge locally via `npx` or Docker, or 
 | **North Carolina (NC)** | 3,142 | 171,142 | `2026-12-22` | [Live NC Dataset →](https://warnpulsedata.com/states/nc) |
 | **North Dakota (ND)** | 91 | 8,374 | `2026-01-15` | [Live ND Dataset →](https://warnpulsedata.com/states/nd) |
 | **Nebraska (NE)** | 1,539 | 62,327 | `2026-12-04` | [Live NE Dataset →](https://warnpulsedata.com/states/ne) |
-| **New Hampshire (NH)** | 231 | 27,903 | `2026-12-08` | [Live NH Dataset →](https://warnpulsedata.com/states/nh) |
+| **New Hampshire (NH)** | 231 | 28,296 | `2026-12-22` | [Live NH Dataset →](https://warnpulsedata.com/states/nh) |
 | **New Jersey (NJ)** | 3,239 | 410,508 | `2026-12-25` | [Live NJ Dataset →](https://warnpulsedata.com/states/nj) |
 | **New Mexico (NM)** | 205 | 18,134 | `2026-10-30` | [Live NM Dataset →](https://warnpulsedata.com/states/nm) |
 | **Nevada (NV)** | 799 | 195,378 | `2026-10-29` | [Live NV Dataset →](https://warnpulsedata.com/states/nv) |
 | **New York (NY)** | 11,994 | 918,795 | `2026-12-03` | [Live NY Dataset →](https://warnpulsedata.com/states/ny) |
 | **Ohio (OH)** | 4,715 | 546,086 | `2026-12-24` | [Live OH Dataset →](https://warnpulsedata.com/states/oh) |
 | **Oklahoma (OK)** | 1,120 | 82,060 | `2026-12-01` | [Live OK Dataset →](https://warnpulsedata.com/states/ok) |
-| **Oregon (OR)** | 2,500 | 241,760 | `2026-12-08` | [Live OR Dataset →](https://warnpulsedata.com/states/or) |
+| **Oregon (OR)** | 2,499 | 241,687 | `2026-12-08` | [Live OR Dataset →](https://warnpulsedata.com/states/or) |
 | **Pennsylvania (PA)** | 6,473 | 579,424 | `2026-12-20` | [Live PA Dataset →](https://warnpulsedata.com/states/pa) |
-| **Rhode Island (RI)** | 379 | 41,169 | `2026-10-29` | [Live RI Dataset →](https://warnpulsedata.com/states/ri) |
+| **Rhode Island (RI)** | 378 | 40,140 | `2026-10-29` | [Live RI Dataset →](https://warnpulsedata.com/states/ri) |
 | **South Carolina (SC)** | 2,033 | 153,523 | `2026-12-14` | [Live SC Dataset →](https://warnpulsedata.com/states/sc) |
 | **South Dakota (SD)** | 176 | 17,478 | `2026-08-10` | [Live SD Dataset →](https://warnpulsedata.com/states/sd) |
 | **Tennessee (TN)** | 2,334 | 172,334 | `2026-12-18` | [Live TN Dataset →](https://warnpulsedata.com/states/tn) |
 | **Texas (TX)** | 9,027 | 761,297 | `2026-12-28` | [Live TX Dataset →](https://warnpulsedata.com/states/tx) |
 | **Utah (UT)** | 415 | 40,579 | `2026-10-30` | [Live UT Dataset →](https://warnpulsedata.com/states/ut) |
-| **Virginia (VA)** | 2,473 | 240,611 | `2026-12-15` | [Live VA Dataset →](https://warnpulsedata.com/states/va) |
-| **Vermont (VT)** | 436 | 13,786 | `2026-10-20` | [Live VT Dataset →](https://warnpulsedata.com/states/vt) |
+| **Virginia (VA)** | 2,474 | 240,688 | `2026-12-28` | [Live VA Dataset →](https://warnpulsedata.com/states/va) |
+| **Vermont (VT)** | 436 | 13,726 | `2026-10-20` | [Live VT Dataset →](https://warnpulsedata.com/states/vt) |
 | **Washington (WA)** | 2,257 | 292,070 | `2026-12-20` | [Live WA Dataset →](https://warnpulsedata.com/states/wa) |
 | **Wisconsin (WI)** | 4,388 | 347,588 | `2026-12-21` | [Live WI Dataset →](https://warnpulsedata.com/states/wi) |
 | **West Virginia (WV)** | 772 | 77,881 | `2026-12-15` | [Live WV Dataset →](https://warnpulsedata.com/states/wv) |
-| **Wyoming (WY)** | 125 | 4,845 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
+| **Wyoming (WY)** | 125 | 4,863 | `2026-12-15` | [Live WY Dataset →](https://warnpulsedata.com/states/wy) |
 
 ## Free Evaluation Sample, ChatGPT Action & REST API
 
